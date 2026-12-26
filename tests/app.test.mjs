@@ -13,11 +13,16 @@ class El {
   getContext(){return new Proxy({},{get:()=>()=>{},set:()=>true})}
   click(){this.onclick?.()}
   remove(){}
+  addEventListener(){}
+  showModal(){this.open=true}
+  close(){this.open=false}
+  focus(){}
+  select(){}
 }
 const allText=e=>[e.textContent,...e.children.flatMap(x=>allText(x))].join(' ');
 const locate=(e,p)=>p(e)?e:e.children.map(c=>locate(c,p)).find(Boolean);
 const old={id:'legacy',name:'Iwamax',rulesVersion:'1.0',answers:{primaryType:'Rock',secondaryType:'None',rarity:'Common',class:'Fossil',ability:'Aerilate',depth:0,formCount:1,form0:'Regional Form',region0:'Unova',power:'Average',traitStatus:'None',shiny:'Normal'},bst:300,stats:{HP:50,Attack:50,Defense:50,'Sp. Attack':50,'Sp. Defense':50,Speed:50},nodes:[{id:'base',parent:null,stage:0}],forms:[{type:'Regional Form',target:'base',region:'Unova',variants:[],bstBonus:0}]};
-test('app integration: legacy preservation, create/save, confirmation, reset and conflicts',async()=>{
+test('app integration: legacy preservation, rename before/after, discard, save, confirmation, reset and conflicts',async()=>{
   const els=new Map,el=id=>{if(!els.has(id))els.set(id,new El);return els.get(id)};
   const storage=new Map([['pokemon-forge-v04',JSON.stringify({draft:null,collection:[old]})]]);
   const key='pokemon-forge-v04';let confirmResult=false;const timers=[];
@@ -49,11 +54,30 @@ test('app integration: legacy preservation, create/save, confirmation, reset and
     assert.equal(get().draft.completed.answers.originRegion,'Hisui');
     assert(get().draft.completed.forms.filter(f=>f.type==='Regional Form').every(f=>f.region!=='Hisui'));
     assert(!el('familyPreview').hidden);assert(allText(el('familyPreview')).includes('Evolučná rodina'));
+    const completeBefore=get().draft.completed;
+    el('renameDraft').click();assert(el('renameDialog').open);
+    el('renameName').value='  iwAMax  ';el('renameForm').onsubmit({preventDefault(){}});
+    assert(allText(el('renameError')).includes('unikátne'));assert.equal(get().draft.name,'Chronox');
+    el('renameName').value='Chronox Prime';el('renameForm').onsubmit({preventDefault(){}});
+    assert(!el('renameDialog').open);assert.equal(get().draft.name,'Chronox Prime');
+    assert.deepEqual(get().draft.completed,{...completeBefore,name:'Chronox Prime'});
     el('save').click();assert.deepEqual(get().collection[0],old);assert.equal(get().collection.length,2);
+    const savedBefore=get().collection[1];
+    let rename=locate(el('entries').children[1],e=>e.textContent==='Zmeniť meno');
+    rename.click();el('renameName').value='';el('renameForm').onsubmit({preventDefault(){}});
+    assert(allText(el('renameError')).includes('1 až 40'));
+    el('renameName').value='Eonix';el('renameForm').onsubmit({preventDefault(){}});
+    assert.deepEqual(get().collection[1],{...savedBefore,name:'Eonix'});
     const second=el('entries').children[1];const del=locate(second,e=>e.textContent==='Vymazať Pokémona a rodinu');
     assert(del);del.click();assert.equal(get().collection.length,2);
     confirmResult=true;del.click();assert.equal(get().collection.length,1);assert.deepEqual(get().collection[0],old);
-    el('createTab').click();el('name').value='Draft';el('begin').click();confirmResult=false;el('cancel').click();assert(get().draft);
+    el('createTab').click();el('name').value='Discarded';el('begin').click();
+    let rounds=0;while(!el('game').hidden){el('spin').click();timers.shift()();assert(++rounds<30)}
+    assert(get().draft.completed);confirmResult=false;el('discard').click();assert(get().draft.completed);
+    confirmResult=true;el('discard').click();assert.equal(get().draft,null);assert.equal(get().collection.length,1);assert(!el('start').hidden);
+    el('name').value='Draft';el('begin').click();el('renameDraftEarly').click();el('renameName').value='Renamed Draft';el('renameForm').onsubmit({preventDefault(){}});
+    assert.equal(get().draft.name,'Renamed Draft');
+    confirmResult=false;el('cancel').click();assert(get().draft);
     confirmResult=true;el('cancel').click();assert.equal(get().draft,null);
     el('name').value='KeepDraft';el('begin').click();el('dexTab').click();el('reset').click();assert.equal(get().collection.length,0);assert.equal(get().draft.name,'KeepDraft');
     // Another tab updates data: do not overwrite that newer snapshot.

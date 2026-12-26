@@ -2,7 +2,7 @@
 <html lang="sk">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Pokémon Forge</title><link rel="stylesheet" href="style.css?v=041">
+  <title>Pokémon Forge</title><link rel="stylesheet" href="style.css?v=042">
 </head>
 <body>
 <header>
@@ -31,8 +31,15 @@
       </article>
       <article id="profile">
         <small>POKÉDEX / NOVÝ OBJAV</small><div class="symbol" id="symbol">?</div>
-        <h2 id="cardName">Neznámy Pokémon</h2><div id="properties"></div>
-        <div id="final" hidden><button id="save">Uložiť Pokémona</button></div>
+        <h2 id="cardName">Neznámy Pokémon</h2><button class="secondary compact" id="renameDraftEarly" hidden>Zmeniť meno</button><div id="properties"></div>
+        <div id="final" hidden>
+          <div class="completion" role="status"><strong>Pokémon dokončený!</strong><p>Výsledky sú pripravené. Rozhodni sa, čo s nimi urobíš.</p></div>
+          <div class="final-actions">
+            <button id="save">Uložiť do Pokédexu</button>
+            <button id="renameDraft" class="secondary">Zmeniť meno</button>
+            <button id="discard" class="danger">Zahodiť a vytvoriť nového</button>
+          </div>
+        </div>
       </article>
     </div>
   </section>
@@ -44,6 +51,18 @@
     </article>
   </section>
 </main>
-<footer>Fanúšikovský projekt • v0.4.1 Alpha • Game Rules v1.1 • bez oficiálnej afiliácie</footer>
-<script type="module" src="app.mjs?v=041"></script>
+<dialog id="renameDialog" aria-labelledby="renameTitle">
+  <form id="renameForm">
+    <h2 id="renameTitle">Zmeniť meno Pokémona</h2>
+    <label for="renameName">Nové meno</label>
+    <input id="renameName" maxlength="40" autocomplete="off" required>
+    <p id="renameError" role="alert"></p>
+    <div class="dialog-actions">
+      <button type="button" class="secondary" id="renameCancel">Zrušiť</button>
+      <button type="submit" id="renameConfirm">Uložiť meno</button>
+    </div>
+  </form>
+</dialog>
+<footer>Fanúšikovský projekt • v0.4.2 Alpha • Game Rules v1.1 • bez oficiálnej afiliácie</footer>
+<script type="module" src="app.mjs?v=042"></script>
 </body></html>

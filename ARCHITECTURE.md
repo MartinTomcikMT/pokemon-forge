@@ -14,3 +14,6 @@ Finálna IndexedDB: stores settings, families, creatures, forms, images, drafts.
 
 ## Zmeny v0.4.1 (26.12.2026)
 Kľúč localStorage pokemon-forge-v04 zostáva nezmenený. Nové drafty majú rulesVersion 1.1, staré drafty bez verzie sa vyhodnocujú podľa v1.0; rulesForVersion obnovuje starú maticu pravdepodobností. Staré dokončené záznamy sa nemigrujú ani neprepočítavajú. Origin Region je answers.originRegion, región alternatívnej formy answers.regionN / forms[].region. V1.0 nemá pôvodný región a UI ho označí ako neurčený. Pri zápise sa vytvorí nový snapshot; lokálny stav sa aktualizuje až po úspešnom zápise. Odlišný obsah v úložisku (iné okno) vedie k upozorneniu a zastaveniu zápisu, nejde o úplný transakčný zámok medzi oknami. Záloha JSON je len export, bez importu. Rodinný strom používa existujúce nodes a forms; v0.4.1 nevytvára členov a formy samostatne.
+
+## Zmeny v0.4.2 (26.12.2026)
+Premenovanie používa transakčný snapshot a existujúci id; draft.completed.name sa synchronizuje, aby sa nemenili vylosované výsledky. Jedinečnosť mena vrátane draftu a uložených rodín. sfx.mjs je izolovaný Web Audio modul, ktorý generuje nehudobné filtrované impulzy a krátke frekvenčné prechody; neobsahuje externe získané vzorky ani hudbu. Mute stlmí spoločný master gain. Žiadne nové dáta ani migrácia localStorage.

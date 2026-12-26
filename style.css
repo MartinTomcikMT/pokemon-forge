@@ -34,3 +34,23 @@ button.danger{background:#442b35;border:1px solid #a85863;color:#ffd9df}
 .god .symbol{color:#ffe187;background:radial-gradient(ellipse,#705520,#2a2237 65%,#111d2e)}
 .god .god-label{color:#ffe187}
 @media(max-width:620px){.family-tree ul{padding-left:10px}.family-tree ul>li:before{left:-10px;width:8px}.dex-tools{width:100%}.dex-tools button{flex:1}.layout:has(#familyPreview:not([hidden])) #profile{grid-row:1}}
+
+/* v0.4.2: final choice, visible collection controls, and accessible rename dialog. */
+.completion{background:#152f2c;border:1px solid #337463;color:#b8f5db;border-radius:10px;padding:12px;margin:12px 0}
+.completion p{font-size:13px;margin:5px 0 0;color:#a6d6c6;line-height:1.45}
+.final-actions{display:grid;gap:8px}
+.final-actions button{width:100%}
+button.compact{font-size:13px;padding:8px 12px;margin-bottom:8px}
+.entry-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.entry-identity{flex:1;min-width:120px}
+.entry-identity h3{margin:0;font-size:19px;overflow-wrap:anywhere}
+.entry-identity p{margin:5px 0 0}
+.entry-heading .entry-actions{margin:0}
+.entry-details{border-top:1px solid #35445c;margin-top:12px;padding-top:12px}
+.entry-details summary{padding:5px 0;cursor:pointer;color:#d9e7fa;font-size:14px}
+dialog{background:#1b293e;color:#edf2ff;border:1px solid #536781;max-width:min(420px,calc(100% - 32px));width:100%;border-radius:16px;padding:23px}
+dialog::backdrop{background:#050a14bb}
+dialog h2{margin-top:0}
+#renameError{min-height:1em;font-size:13px;color:#ffb4bc}
+.dialog-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+@media(max-width:620px){.entry-heading .entry-actions{width:100%}.entry-heading .entry-actions button{flex:1}}

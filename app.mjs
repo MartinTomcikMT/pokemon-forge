@@ -1,9 +1,10 @@
-import {pick,queue,nextStep,finalize,normalizeName,rulesForVersion} from './engine.mjs?v=041';
+import {pick,queue,nextStep,finalize,normalizeName,rulesForVersion} from './engine.mjs?v=042';
+import {createSfx,effectForOutcome} from './sfx.mjs?v=042';
 const $=id=>document.getElementById(id);
 const files=['types','rarities','classes','abilities','forms','evolutions','triggers','traits','regions','settings'];
 const key='pokemon-forge-v04'; // Compatibility with the deployed v0.4 is intentional.
 const colors=['#b4494a','#3686bd','#48865e','#8152a5','#b18431','#596d94','#a54c81'];
-let d,state,raw,busy=false,muted=false,step,audio,storageFailed=false;
+let d,state,raw,busy=false,muted=false,step,sfx,storageFailed=false,renameTarget=null;
 const canvas=$('wheel'),ctx=canvas.getContext('2d');
 const clone=x=>JSON.parse(JSON.stringify(x));
 function error(message){$('globalError').textContent=message;$('globalError').hidden=!message}
@@ -86,6 +87,7 @@ function render(){
   $('start').hidden=!!draft;$('game').hidden=!draft;
   $('familyPreview').hidden=true;$('familyPreview').replaceChildren();
   $('cancelArea').hidden=!draft;$('cancel').disabled=busy;
+  $('renameDraftEarly').hidden=!draft;$('renameDraftEarly').disabled=busy;
   $('cardName').textContent=draft?.name||'Neznámy Pokémon';
   $('properties').replaceChildren();$('final').hidden=true;
   const god=draft?.answers.rarity==='God';
@@ -104,6 +106,7 @@ function render(){
     }
     const p=state.draft.completed;
     $('game').hidden=true;$('final').hidden=false;
+    $('cancelArea').hidden=true;$('renameDraftEarly').hidden=true;
     row($('properties'),'BST',p.bst);
     for(const [k,v] of Object.entries(p.stats))row($('properties'),k,v);
     row($('properties'),'Plánované vývojové formy',p.nodes.length);
@@ -116,24 +119,47 @@ function render(){
   $('result').textContent=draft.last!==undefined?'Posledný výsledok: '+draft.last:'Koleso rozhodne o vlastnosti.';
   $('spin').disabled=busy;
 }
+function nameError(name,except){
+  if(!name||name.length>40)return 'Zadaj meno s dĺžkou 1 až 40 znakov.';
+  const normalized=normalizeName(name);
+  if(state.collection.some(p=>p.id!==except&&normalizeName(p.name)===normalized)||
+    (state.draft&&state.draft.id!==except&&normalizeName(state.draft.name)===normalized))return 'Toto meno už existuje. Zadaj unikátne meno.';
+  return '';
+}
 function start(){
   if(state.draft||busy)return;
-  const n=$('name').value.trim();
-  if(!n||state.collection.some(p=>normalizeName(p.name)===normalizeName(n))){
-    $('error').textContent='Zadaj nové, unikátne meno.';return;
-  }
+  const n=$('name').value.trim(),problem=nameError(n,null);
+  if(problem){$('error').textContent=problem;return}
   const next=clone(state);
   next.draft={id:crypto.randomUUID?.()||String(Date.now()),name:n,created:new Date().toISOString(),rulesVersion:d.settings.rulesVersion,answers:{}};
   if(commit(next))render();
 }
-function beep(){
-  if(muted||!d.settings.sound)return;
-  try{
-    audio??=new AudioContext();audio.resume();
-    const o=audio.createOscillator(),g=audio.createGain();o.connect(g);g.connect(audio.destination);
-    o.frequency.value=440;g.gain.setValueAtTime(.035,audio.currentTime);
-    g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.15);o.start();o.stop(audio.currentTime+.16);
-  }catch{}
+function editName(id,isDraft){
+  if(busy)return;
+  const p=isDraft?state.draft:state.collection.find(x=>x.id===id);
+  if(!p||p.id!==id)return;
+  renameTarget={id,isDraft};
+  $('renameName').value=p.name;$('renameError').textContent='';
+  $('renameDialog').showModal();$('renameName').focus();$('renameName').select();
+}
+function closeRename(){
+  renameTarget=null;$('renameDialog').close();
+}
+function applyRename(event){
+  event.preventDefault();
+  if(!renameTarget||busy)return;
+  const {id,isDraft}=renameTarget,name=$('renameName').value.trim();
+  const problem=nameError(name,id);
+  if(problem){$('renameError').textContent=problem;return}
+  const next=clone(state);
+  const target=isDraft?next.draft:next.collection.find(x=>x.id===id);
+  if(!target||target.id!==id){$('renameError').textContent='Pokémon už nie je dostupný.';return}
+  if(target.name===name){closeRename();return}
+  target.name=name;
+  if(isDraft&&target.completed)target.completed.name=name;
+  if(!commit(next)){$('renameError').textContent='Meno sa nepodarilo uložiť. Obnov stránku a skús znovu.';return}
+  closeRename();sfx.play('rename');render();
+  if(!isDraft)showDex(id);
 }
 function spin(){
   if(busy||!step||!state.draft)return;
@@ -144,22 +170,27 @@ function spin(){
   const next=clone(state);
   next.draft.answers[k]=selected;next.draft.last=selected;
   if(!commit(next))return;
-  busy=true;$('spin').disabled=true;$('cancel').disabled=true;
+  busy=true;$('spin').disabled=true;$('cancel').disabled=true;$('renameDraftEarly').disabled=true;
   canvas.style.transform='rotate('+(1800+(360-before/total*360)%360)+'deg)';
-  $('result').textContent='Koleso sa točí…';beep();
-  setTimeout(()=>{busy=false;render();if(!$('dex').hidden)showDex();beep()},rd.settings.spinMs+50);
+  $('result').textContent='Koleso sa točí…';sfx.playSpin(rd.settings.spinMs);
+  setTimeout(()=>{
+    busy=false;render();if(!$('dex').hidden)showDex();
+    const duration=sfx.play(effectForOutcome(k,selected));
+    if(state.draft?.completed)sfx.play('complete',duration+.06);
+  },rd.settings.spinMs+50);
 }
 function save(){
   if(busy||!state.draft?.completed)return;
   const next=clone(state);
   next.collection.push(next.draft.completed);next.draft=null;
-  if(commit(next)){$('name').value='';render();showDex()}
+  if(commit(next)){sfx.play('save');$('name').value='';render();showDex()}
 }
-function cancel(){
+function discardDraft(){
   if(busy||!state.draft)return;
-  if(!confirm('Zrušiť tvorbu '+state.draft.name+'? Celý tento rozpracovaný objav a jeho výsledky sa nenávratne zahodia. Uložená zbierka zostane.'))return;
+  const action=state.draft.completed?'Zahodiť hotového Pokémona ':'Zrušiť tvorbu ';
+  if(!confirm(action+state.draft.name+'? Celý tento objav a jeho výsledky sa nenávratne zahodia. Uložená zbierka zostane.'))return;
   const next=clone(state);next.draft=null;
-  if(commit(next)){$('name').value='';render()}
+  if(commit(next)){sfx.play('discard');$('name').value='';tabs(false);render();$('name').focus()}
 }
 function removeFamily(id){
   if(busy)return;
@@ -185,39 +216,51 @@ function tabs(dex){
   $('createTab').removeAttribute('aria-current');$('dexTab').removeAttribute('aria-current');
   $(dex?'dexTab':'createTab').setAttribute('aria-current','page');
 }
-function showDex(){
+function showDex(openId){
   tabs(true);const el=$('entries');el.replaceChildren();$('reset').disabled=busy||!state.collection.length;
   if(!state.collection.length){el.textContent='Zbierka je zatiaľ prázdna.';return}
   for(const p of state.collection){
-    const card=element('details',undefined,'entry'+(p.answers.rarity==='God'?' god':''));
-    card.append(element('summary',p.name+' · '+p.answers.rarity+' · '+p.answers.primaryType+' · '+p.bst+' BST'));
-    describe(card,p,p.answers);
-    row(card,'Game Rules',p.rulesVersion||'1.0');
-    for(const [k,v] of Object.entries(p.stats))row(card,k,v);
-    const plan=element('div');renderFamily(plan,p);card.append(plan);
+    const card=element('article',undefined,'entry'+(p.answers.rarity==='God'?' god':''));
+    const heading=element('div',undefined,'entry-heading'),identity=element('div',undefined,'entry-identity');
+    const name=element('h3',p.name);
+    identity.append(name,element('p',p.answers.rarity+' · '+p.answers.primaryType+' · '+p.bst+' BST','muted'));
+    heading.append(identity);
+    const actions=element('div',undefined,'entry-actions');
+    const rename=element('button','Zmeniť meno','secondary');rename.disabled=busy;rename.onclick=()=>editName(p.id,false);
+    const remove=element('button','Vymazať Pokémona a rodinu','danger');remove.disabled=busy;remove.onclick=()=>removeFamily(p.id);
+    actions.append(rename,remove);heading.append(actions);card.append(heading);
+    const details=element('details',undefined,'entry-details');details.open=p.id===openId;
+    details.append(element('summary','Zobraziť vlastnosti a evolučnú rodinu'));
+    describe(details,p,p.answers);
+    row(details,'Game Rules',p.rulesVersion||'1.0');
+    for(const [k,v] of Object.entries(p.stats))row(details,k,v);
+    const plan=element('div');renderFamily(plan,p);details.append(plan);
     if(p.answers.class==='Convergent'){
       const label=element('label','Podobný druh:');const input=element('input');
       input.value=p.convergentOf||'';input.onchange=()=>{
         const next=clone(state);const entry=next.collection.find(x=>x.id===p.id);
         if(entry){entry.convergentOf=input.value.trim();if(!commit(next))input.value=p.convergentOf||''}
-      };label.append(input);card.append(label);
+      };label.append(input);details.append(label);
     }
-    const actions=element('div',undefined,'entry-actions');
-    const remove=element('button','Vymazať Pokémona a rodinu','danger');remove.disabled=busy;remove.onclick=()=>removeFamily(p.id);
-    actions.append(remove);card.append(actions);el.append(card);
+    card.append(details);el.append(card);
   }
 }
 async function boot(){
   try{
     d=Object.fromEntries(await Promise.all(files.map(async n=>{
-      const r=await fetch('data/'+n+'.json?v=041');if(!r.ok)throw Error(n);return [n,await r.json()];
+      const r=await fetch('data/'+n+'.json?v=042');if(!r.ok)throw Error(n);return [n,await r.json()];
     })));
+    sfx=createSfx({enabled:d.settings.sound});
     raw=localStorage.getItem(key);state=raw===null?{draft:null,collection:[]}:JSON.parse(raw);
     if(!state||!Array.isArray(state.collection)||!Object.hasOwn(state,'draft'))throw Error('Neplatné lokálne údaje');
     // No implicit migration or write: old entries and old unfinished drafts retain their rules.
     $('begin').onclick=start;$('name').onkeydown=e=>{if(e.key==='Enter')start()};
-    $('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'🔇':'🔊';$('mute').setAttribute('aria-pressed',String(muted));$('mute').setAttribute('aria-label',muted?'Zapnúť zvuk':'Vypnúť zvuk')};
-    $('spin').onclick=spin;$('save').onclick=save;$('cancel').onclick=cancel;
+    $('mute').onclick=()=>{muted=!muted;sfx.setMuted(muted||!d.settings.sound);$('mute').textContent=muted?'🔇':'🔊';$('mute').setAttribute('aria-pressed',String(muted));$('mute').setAttribute('aria-label',muted?'Zapnúť zvuk':'Vypnúť zvuk')};
+    $('spin').onclick=spin;$('save').onclick=save;$('cancel').onclick=discardDraft;$('discard').onclick=discardDraft;
+    const renameDraft=()=>{if(state.draft)editName(state.draft.id,true)};
+    $('renameDraftEarly').onclick=renameDraft;$('renameDraft').onclick=renameDraft;
+    $('renameForm').onsubmit=applyRename;$('renameCancel').onclick=closeRename;
+    $('renameDialog').addEventListener('close',()=>{renameTarget=null});
     $('reset').onclick=reset;$('backup').onclick=backup;
     $('createTab').onclick=()=>tabs(false);$('dexTab').onclick=showDex;
     window.addEventListener('storage',e=>{if(e.key===key&&e.newValue!==raw)error('Zbierka sa zmenila v inom okne. Obnov stránku pred pokračovaním.')});

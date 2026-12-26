@@ -1,18 +1,21 @@
-✔ app integration: legacy preservation, create/save, confirmation, reset and conflicts (43.369859ms)
-✔ approved distributions and rarity values (3.42294ms)
-✔ all 22 secondary wheels exclude primary and normalize 85%; None stays 15% (3.19672ms)
-✔ God probability and higher power bias (1.122329ms)
-✔ origin is mandatory in v1.1 and regional form excludes origin (0.955567ms)
-✔ legacy drafts keep v1.0 probabilities and no origin; data unchanged (4.1141ms)
-✔ tree depth, split and triggers (0.802317ms)
-✔ 2000 random families, including both rules versions (224.384191ms)
-ℹ tests 8
+✔ app integration: legacy preservation, rename before/after, discard, save, confirmation, reset and conflicts (56.486599ms)
+✔ approved distributions and rarity values (2.933099ms)
+✔ all 22 secondary wheels exclude primary and normalize 85%; None stays 15% (5.571424ms)
+✔ God probability and higher power bias (0.665461ms)
+✔ origin is mandatory in v1.1 and regional form excludes origin (1.059144ms)
+✔ legacy drafts keep v1.0 probabilities and no origin; data unchanged (5.270471ms)
+✔ tree depth, split and triggers (0.554845ms)
+✔ 2000 random families, including both rules versions (177.466068ms)
+✔ spin clicks slow down and fit within three seconds (1.565376ms)
+✔ distinct sound routes for special rarity and Shiny (0.319411ms)
+✔ Web Audio scheduler mock: spin and effects schedule, mute stops new audio, no game RNG (2.778205ms)
+ℹ tests 11
 ℹ suites 0
-ℹ pass 8
+ℹ pass 11
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 430.067485
+ℹ duration_ms 414.833142
 
-Browser E2E: NOT RUN — attempted Chromium launch failed because /usr/lib/chromium/chromium was missing in this environment. UI integration test uses a simulated DOM and storage; it does not verify actual rendering, browser animation, audio or Android. User smoke test required.
+Browser E2E / actual audio: not verified. Chromium executable unavailable in this workspace; integration tests use a DOM/storage adapter and mock AudioContext. User smoke test required.

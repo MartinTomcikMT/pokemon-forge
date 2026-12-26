@@ -13,13 +13,13 @@ with sync_playwright() as pw:
     errors=[];page.on('pageerror',lambda e: errors.append(str(e)))
     page.add_init_script('Math.random=()=>0.999')
     page.goto(url)
-    page.locator('#begin').wait_for()
+    page.wait_for_function("typeof document.querySelector('#begin').onclick === 'function'")
     page.evaluate('(args)=>localStorage.setItem(args.key,JSON.stringify({draft:null,collection:[args.legacy]}))',{'key':key,'legacy':legacy})
     page.reload()
     page.locator('#count').wait_for()
     page.wait_for_function("document.querySelector('#count').textContent==='1'")
     page.locator('#dexTab').click()
-    page.locator('summary').click()
+    page.locator('.entry summary').click()
     assert 'Neurčený (pravidlá v1.0)' in page.locator('#entries').inner_text()
     assert 'Iwamax' in page.locator('#entries').inner_text()
     page.locator('#createTab').click()
@@ -44,22 +44,40 @@ with sync_playwright() as pw:
     record=page.evaluate('(key)=>JSON.parse(localStorage.getItem(key)).draft.completed',key)
     assert record['answers']['originRegion']=='Hisui'
     assert all(f['region']!='Hisui' for f in record['forms'] if f['type']=='Regional Form')
-    page.screenshot(path='/tmp/forge-v041-desktop.png',full_page=True)
+    page.locator('#renameDraft').click()
+    page.locator('#renameName').fill('Iwamax');page.locator('#renameConfirm').click()
+    assert 'unikátne' in page.locator('#renameError').inner_text()
+    page.locator('#renameName').fill('Chronox Prime');page.locator('#renameConfirm').click()
+    assert page.locator('#cardName').inner_text()=='Chronox Prime'
+    renamed=page.evaluate('(key)=>JSON.parse(localStorage.getItem(key)).draft.completed',key)
+    assert renamed=={**record,'name':'Chronox Prime'}
+    page.screenshot(path='/tmp/forge-v042-desktop.png',full_page=True)
     page.locator('#save').click()
     assert page.locator('#count').inner_text()=='2'
     page.reload();page.wait_for_function("document.querySelector('#count').textContent==='2'")
+    page.clock.install()
     page.locator('#dexTab').click()
     assert 'Iwamax' in page.locator('#entries').inner_text() and 'Chronox' in page.locator('#entries').inner_text()
     after=page.evaluate('(key)=>JSON.parse(localStorage.getItem(key))',key)
     assert after['collection'][0]==legacy,'Legacy family modified'
-    page.locator('summary').filter(has_text='Chronox').click()
+    page.locator('.entry').filter(has=page.get_by_role('heading',name='Chronox Prime')).get_by_role('button',name='Zmeniť meno').click()
+    page.locator('#renameName').fill('Eonix');page.locator('#renameConfirm').click()
+    card=page.locator('.entry').filter(has=page.get_by_role('heading',name='Eonix'))
+    assert card.count()==1
     page.once('dialog',lambda dialog:dialog.dismiss())
-    page.get_by_role('button',name='Vymazať Pokémona a rodinu').click()
+    card.get_by_role('button',name='Vymazať Pokémona a rodinu').click()
     assert page.locator('#count').inner_text()=='2'
     page.once('dialog',lambda dialog:dialog.accept())
-    page.get_by_role('button',name='Vymazať Pokémona a rodinu').click()
+    card.get_by_role('button',name='Vymazať Pokémona a rodinu').click()
     assert page.locator('#count').inner_text()=='1'
     page.locator('#createTab').click()
+    page.locator('#name').fill('WithoutSave');page.locator('#begin').click()
+    rounds=0
+    while page.locator('#spin').is_visible():
+        page.locator('#spin').click();page.clock.run_for(3100);rounds+=1;assert rounds<30
+    page.locator('#discard').wait_for()
+    page.once('dialog',lambda dialog:dialog.accept());page.locator('#discard').click()
+    assert page.locator('#start').is_visible() and page.locator('#count').inner_text()=='1'
     page.locator('#name').fill('Draft');page.locator('#begin').click()
     page.once('dialog',lambda dialog:dialog.dismiss());page.locator('#cancel').click()
     assert page.locator('#game').is_visible()
@@ -76,8 +94,8 @@ with sync_playwright() as pw:
     page.locator('#createTab').click()
     page.set_viewport_size({'width':390,'height':844})
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-    page.screenshot(path='/tmp/forge-v041-mobile.png',full_page=True)
+    page.screenshot(path='/tmp/forge-v042-mobile.png',full_page=True)
     assert not errors,errors
     browser.close()
-    print('PASS: legacy collection, duplicate names, reload during spin, God/region/full family, save/reload, delete/cancel confirmation, backup, reset preserving draft, mobile viewport, no JS errors.')
+    print('PASS: legacy collection, duplicate names, reload during spin, God/region/full family, save/reload, rename, discard, delete/cancel confirmation, backup, reset preserving draft, mobile viewport, no JS errors.')
 server.shutdown()
