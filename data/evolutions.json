@@ -47,7 +47,8 @@
     "rarity",
     "class",
     "shiny",
-    "trait"
+    "trait",
+    "originRegion"
   ],
   "new": [
     "secondaryType",

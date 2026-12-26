@@ -1,6 +1,6 @@
 {
-  "rulesVersion": "1.0",
-  "secondaryNonePercent": 35,
+  "rulesVersion": "1.1",
+  "secondaryNonePercent": 15,
   "shinyPercent": 2,
   "traitPercent": 30,
   "spinMs": 3000,
@@ -93,6 +93,13 @@
       0.9,
       1.6,
       3
+    ],
+    [
+      0.2,
+      0.4,
+      0.8,
+      1.8,
+      4
     ]
   ],
   "powerWeightPolicy": "normalize base weight times rarity multiplier",
@@ -104,5 +111,6 @@
     "Sp. Attack",
     "Sp. Defense",
     "Speed"
-  ]
+  ],
+  "originRegionEnabled": true
 }

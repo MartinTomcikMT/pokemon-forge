@@ -1,19 +1,19 @@
 [
   {
     "value": "Common",
-    "weight": 40
+    "weight": 35
   },
   {
     "value": "Uncommon",
-    "weight": 28
+    "weight": 25
   },
   {
     "value": "Rare",
-    "weight": 17
+    "weight": 20
   },
   {
     "value": "Epic",
-    "weight": 9
+    "weight": 12
   },
   {
     "value": "Legendary",
@@ -21,6 +21,10 @@
   },
   {
     "value": "Mythical",
+    "weight": 2
+  },
+  {
+    "value": "God",
     "weight": 1
   }
 ]
