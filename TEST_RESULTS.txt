@@ -1,0 +1,42 @@
+TAP version 13
+# Subtest: nine approved distributions sum to 100
+ok 1 - nine approved distributions sum to 100
+  ---
+  duration_ms: 1.470356
+  type: 'test'
+  ...
+# Subtest: secondary excludes primary and preserves None weight
+ok 2 - secondary excludes primary and preserves None weight
+  ---
+  duration_ms: 0.813843
+  type: 'test'
+  ...
+# Subtest: rarity boosts strong outcomes
+ok 3 - rarity boosts strong outcomes
+  ---
+  duration_ms: 0.455981
+  type: 'test'
+  ...
+# Subtest: tree depth, split and triggers
+ok 4 - tree depth, split and triggers
+  ---
+  duration_ms: 1.318727
+  type: 'test'
+  ...
+# Subtest: 1000 complete generated families have valid stats, types and distinct forms
+ok 5 - 1000 complete generated families have valid stats, types and distinct forms
+  ---
+  duration_ms: 151.969696
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 354.719353
+
+Browser E2E: not completed; Chromium blocked navigation (ERR_BLOCKED_BY_ADMINISTRATOR) in this environment. Local user testing required.

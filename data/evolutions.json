@@ -1,0 +1,60 @@
+{
+  "count": [
+    {
+      "value": 0,
+      "weight": 20
+    },
+    {
+      "value": 1,
+      "weight": 35
+    },
+    {
+      "value": 2,
+      "weight": 35
+    },
+    {
+      "value": 3,
+      "weight": 10
+    }
+  ],
+  "structure": [
+    {
+      "value": "Linear",
+      "weight": 75
+    },
+    {
+      "value": "Split",
+      "weight": 20
+    },
+    {
+      "value": "Multiple Split",
+      "weight": 5
+    }
+  ],
+  "multipleBranches": [
+    {
+      "value": 3,
+      "weight": 70
+    },
+    {
+      "value": 4,
+      "weight": 30
+    }
+  ],
+  "splitAt": "uniform-valid-transition",
+  "inherit": [
+    "primaryType",
+    "rarity",
+    "class",
+    "shiny",
+    "trait"
+  ],
+  "new": [
+    "secondaryType",
+    "ability"
+  ],
+  "bonusBST": [
+    60,
+    100
+  ]
+}

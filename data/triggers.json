@@ -1,0 +1,38 @@
+[
+  {
+    "value": "Level Up",
+    "weight": 35
+  },
+  {
+    "value": "Evolution Stone",
+    "weight": 15
+  },
+  {
+    "value": "Friendship",
+    "weight": 10
+  },
+  {
+    "value": "Trade",
+    "weight": 8
+  },
+  {
+    "value": "Daytime",
+    "weight": 7
+  },
+  {
+    "value": "Nighttime",
+    "weight": 7
+  },
+  {
+    "value": "Special Item",
+    "weight": 8
+  },
+  {
+    "value": "Location",
+    "weight": 5
+  },
+  {
+    "value": "Special Condition",
+    "weight": 5
+  }
+]

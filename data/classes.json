@@ -1,0 +1,34 @@
+[
+  {
+    "value": "Regular",
+    "weight": 43
+  },
+  {
+    "value": "Starter",
+    "weight": 20
+  },
+  {
+    "value": "Fossil",
+    "weight": 12
+  },
+  {
+    "value": "Convergent",
+    "weight": 10
+  },
+  {
+    "value": "Paradox",
+    "weight": 7
+  },
+  {
+    "value": "Ultra Beast",
+    "weight": 4
+  },
+  {
+    "value": "Legendary",
+    "weight": 2
+  },
+  {
+    "value": "Mythical",
+    "weight": 2
+  }
+]

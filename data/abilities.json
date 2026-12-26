@@ -1,0 +1,523 @@
+{
+  "status": "starter-selection-not-exhaustive",
+  "source": "https://pokeapi.co/v2",
+  "official": [
+    {
+      "value": "Overgrow",
+      "weight": 1
+    },
+    {
+      "value": "Blaze",
+      "weight": 1
+    },
+    {
+      "value": "Torrent",
+      "weight": 1
+    },
+    {
+      "value": "Shield Dust",
+      "weight": 1
+    },
+    {
+      "value": "Shed Skin",
+      "weight": 1
+    },
+    {
+      "value": "Compound Eyes",
+      "weight": 1
+    },
+    {
+      "value": "Swarm",
+      "weight": 1
+    },
+    {
+      "value": "Keen Eye",
+      "weight": 1
+    },
+    {
+      "value": "Intimidate",
+      "weight": 1
+    },
+    {
+      "value": "Static",
+      "weight": 1
+    },
+    {
+      "value": "Lightning Rod",
+      "weight": 1
+    },
+    {
+      "value": "Volt Absorb",
+      "weight": 1
+    },
+    {
+      "value": "Water Absorb",
+      "weight": 1
+    },
+    {
+      "value": "Flash Fire",
+      "weight": 1
+    },
+    {
+      "value": "Flame Body",
+      "weight": 1
+    },
+    {
+      "value": "Levitate",
+      "weight": 1
+    },
+    {
+      "value": "Pressure",
+      "weight": 1
+    },
+    {
+      "value": "Synchronize",
+      "weight": 1
+    },
+    {
+      "value": "Inner Focus",
+      "weight": 1
+    },
+    {
+      "value": "Steadfast",
+      "weight": 1
+    },
+    {
+      "value": "Sturdy",
+      "weight": 1
+    },
+    {
+      "value": "Rock Head",
+      "weight": 1
+    },
+    {
+      "value": "Sand Stream",
+      "weight": 1
+    },
+    {
+      "value": "Snow Warning",
+      "weight": 1
+    },
+    {
+      "value": "Drought",
+      "weight": 1
+    },
+    {
+      "value": "Drizzle",
+      "weight": 1
+    },
+    {
+      "value": "Swift Swim",
+      "weight": 1
+    },
+    {
+      "value": "Chlorophyll",
+      "weight": 1
+    },
+    {
+      "value": "Sand Rush",
+      "weight": 1
+    },
+    {
+      "value": "Slush Rush",
+      "weight": 1
+    },
+    {
+      "value": "Speed Boost",
+      "weight": 1
+    },
+    {
+      "value": "Prankster",
+      "weight": 1
+    },
+    {
+      "value": "Magic Guard",
+      "weight": 1
+    },
+    {
+      "value": "Magic Bounce",
+      "weight": 1
+    },
+    {
+      "value": "Adaptability",
+      "weight": 1
+    },
+    {
+      "value": "Technician",
+      "weight": 1
+    },
+    {
+      "value": "Huge Power",
+      "weight": 1
+    },
+    {
+      "value": "Pure Power",
+      "weight": 1
+    },
+    {
+      "value": "Regenerator",
+      "weight": 1
+    },
+    {
+      "value": "Poison Heal",
+      "weight": 1
+    },
+    {
+      "value": "Natural Cure",
+      "weight": 1
+    },
+    {
+      "value": "Serene Grace",
+      "weight": 1
+    },
+    {
+      "value": "Super Luck",
+      "weight": 1
+    },
+    {
+      "value": "Unburden",
+      "weight": 1
+    },
+    {
+      "value": "Multiscale",
+      "weight": 1
+    },
+    {
+      "value": "Marvel Scale",
+      "weight": 1
+    },
+    {
+      "value": "Thick Fat",
+      "weight": 1
+    },
+    {
+      "value": "Sap Sipper",
+      "weight": 1
+    },
+    {
+      "value": "Moxie",
+      "weight": 1
+    },
+    {
+      "value": "Defiant",
+      "weight": 1
+    },
+    {
+      "value": "Competitive",
+      "weight": 1
+    },
+    {
+      "value": "Berserk",
+      "weight": 1
+    },
+    {
+      "value": "Soundproof",
+      "weight": 1
+    },
+    {
+      "value": "Clear Body",
+      "weight": 1
+    },
+    {
+      "value": "White Smoke",
+      "weight": 1
+    },
+    {
+      "value": "Iron Fist",
+      "weight": 1
+    },
+    {
+      "value": "Strong Jaw",
+      "weight": 1
+    },
+    {
+      "value": "Tough Claws",
+      "weight": 1
+    },
+    {
+      "value": "Skill Link",
+      "weight": 1
+    },
+    {
+      "value": "Filter",
+      "weight": 1
+    },
+    {
+      "value": "Solid Rock",
+      "weight": 1
+    },
+    {
+      "value": "Rough Skin",
+      "weight": 1
+    },
+    {
+      "value": "Iron Barbs",
+      "weight": 1
+    },
+    {
+      "value": "Aftermath",
+      "weight": 1
+    },
+    {
+      "value": "Cursed Body",
+      "weight": 1
+    },
+    {
+      "value": "Infiltrator",
+      "weight": 1
+    },
+    {
+      "value": "Trace",
+      "weight": 1
+    },
+    {
+      "value": "Download",
+      "weight": 1
+    },
+    {
+      "value": "Analytic",
+      "weight": 1
+    },
+    {
+      "value": "No Guard",
+      "weight": 1
+    },
+    {
+      "value": "Mold Breaker",
+      "weight": 1
+    },
+    {
+      "value": "Scrappy",
+      "weight": 1
+    },
+    {
+      "value": "Protean",
+      "weight": 1
+    },
+    {
+      "value": "Libero",
+      "weight": 1
+    },
+    {
+      "value": "Pixilate",
+      "weight": 1
+    },
+    {
+      "value": "Aerilate",
+      "weight": 1
+    },
+    {
+      "value": "Refrigerate",
+      "weight": 1
+    },
+    {
+      "value": "Galvanize",
+      "weight": 1
+    },
+    {
+      "value": "Water Veil",
+      "weight": 1
+    },
+    {
+      "value": "Ice Body",
+      "weight": 1
+    },
+    {
+      "value": "Rain Dish",
+      "weight": 1
+    },
+    {
+      "value": "Dry Skin",
+      "weight": 1
+    },
+    {
+      "value": "Hydration",
+      "weight": 1
+    },
+    {
+      "value": "Own Tempo",
+      "weight": 1
+    },
+    {
+      "value": "Oblivious",
+      "weight": 1
+    },
+    {
+      "value": "Insomnia",
+      "weight": 1
+    },
+    {
+      "value": "Vital Spirit",
+      "weight": 1
+    },
+    {
+      "value": "Battle Armor",
+      "weight": 1
+    },
+    {
+      "value": "Shell Armor",
+      "weight": 1
+    },
+    {
+      "value": "Guts",
+      "weight": 1
+    },
+    {
+      "value": "Quick Feet",
+      "weight": 1
+    },
+    {
+      "value": "Hustle",
+      "weight": 1
+    },
+    {
+      "value": "Sniper",
+      "weight": 1
+    },
+    {
+      "value": "Tinted Lens",
+      "weight": 1
+    },
+    {
+      "value": "Unaware",
+      "weight": 1
+    },
+    {
+      "value": "Contrary",
+      "weight": 1
+    },
+    {
+      "value": "Simple",
+      "weight": 1
+    },
+    {
+      "value": "Friend Guard",
+      "weight": 1
+    },
+    {
+      "value": "Harvest",
+      "weight": 1
+    },
+    {
+      "value": "Pickup",
+      "weight": 1
+    },
+    {
+      "value": "Frisk",
+      "weight": 1
+    },
+    {
+      "value": "Anticipation",
+      "weight": 1
+    },
+    {
+      "value": "Forewarn",
+      "weight": 1
+    },
+    {
+      "value": "Telepathy",
+      "weight": 1
+    },
+    {
+      "value": "Bulletproof",
+      "weight": 1
+    },
+    {
+      "value": "Overcoat",
+      "weight": 1
+    },
+    {
+      "value": "Merciless",
+      "weight": 1
+    },
+    {
+      "value": "Stamina",
+      "weight": 1
+    },
+    {
+      "value": "Water Bubble",
+      "weight": 1
+    },
+    {
+      "value": "Electric Surge",
+      "weight": 1
+    },
+    {
+      "value": "Psychic Surge",
+      "weight": 1
+    },
+    {
+      "value": "Grassy Surge",
+      "weight": 1
+    },
+    {
+      "value": "Misty Surge",
+      "weight": 1
+    },
+    {
+      "value": "Beast Boost",
+      "weight": 1
+    },
+    {
+      "value": "Disguise",
+      "weight": 1
+    },
+    {
+      "value": "Ice Face",
+      "weight": 1
+    },
+    {
+      "value": "Mirror Armor",
+      "weight": 1
+    },
+    {
+      "value": "Punk Rock",
+      "weight": 1
+    },
+    {
+      "value": "Steam Engine",
+      "weight": 1
+    },
+    {
+      "value": "Gorilla Tactics",
+      "weight": 1
+    },
+    {
+      "value": "Neutralizing Gas",
+      "weight": 1
+    },
+    {
+      "value": "Protosynthesis",
+      "weight": 1
+    },
+    {
+      "value": "Quark Drive",
+      "weight": 1
+    },
+    {
+      "value": "Good as Gold",
+      "weight": 1
+    },
+    {
+      "value": "Purifying Salt",
+      "weight": 1
+    },
+    {
+      "value": "Well-Baked Body",
+      "weight": 1
+    },
+    {
+      "value": "Wind Rider",
+      "weight": 1
+    },
+    {
+      "value": "Earth Eater",
+      "weight": 1
+    },
+    {
+      "value": "Sharpness",
+      "weight": 1
+    }
+  ],
+  "custom": []
+}

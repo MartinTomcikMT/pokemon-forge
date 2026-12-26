@@ -1,0 +1,46 @@
+{
+  "status": "starter-selection",
+  "official": [
+    {
+      "value": "Kanto",
+      "weight": 1
+    },
+    {
+      "value": "Johto",
+      "weight": 1
+    },
+    {
+      "value": "Hoenn",
+      "weight": 1
+    },
+    {
+      "value": "Sinnoh",
+      "weight": 1
+    },
+    {
+      "value": "Unova",
+      "weight": 1
+    },
+    {
+      "value": "Kalos",
+      "weight": 1
+    },
+    {
+      "value": "Alola",
+      "weight": 1
+    },
+    {
+      "value": "Galar",
+      "weight": 1
+    },
+    {
+      "value": "Paldea",
+      "weight": 1
+    },
+    {
+      "value": "Hisui",
+      "weight": 1
+    }
+  ],
+  "custom": []
+}

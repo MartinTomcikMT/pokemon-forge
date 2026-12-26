@@ -1,0 +1,26 @@
+[
+  {
+    "value": "Common",
+    "weight": 40
+  },
+  {
+    "value": "Uncommon",
+    "weight": 28
+  },
+  {
+    "value": "Rare",
+    "weight": 17
+  },
+  {
+    "value": "Epic",
+    "weight": 9
+  },
+  {
+    "value": "Legendary",
+    "weight": 5
+  },
+  {
+    "value": "Mythical",
+    "weight": 1
+  }
+]

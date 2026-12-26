@@ -1,0 +1,82 @@
+[
+  {
+    "value": "Telepathy",
+    "description": "Komunikuje myšlienkami.",
+    "weight": 1
+  },
+  {
+    "value": "Night Vision",
+    "description": "Vidí v tme.",
+    "weight": 1
+  },
+  {
+    "value": "Invisibility",
+    "description": "Dokáže sa skryť pred zrakom.",
+    "weight": 1
+  },
+  {
+    "value": "Teleportation",
+    "description": "Premiestňuje sa bez bežného pohybu.",
+    "weight": 1
+  },
+  {
+    "value": "Shapeshifting",
+    "description": "Mení svoju podobu.",
+    "weight": 1
+  },
+  {
+    "value": "Time Sense",
+    "description": "Vníma zmeny plynutia času.",
+    "weight": 1
+  },
+  {
+    "value": "Dream Walking",
+    "description": "Vstupuje do snov.",
+    "weight": 1
+  },
+  {
+    "value": "Aura Vision",
+    "description": "Vníma aury živých tvorov.",
+    "weight": 1
+  },
+  {
+    "value": "Echolocation",
+    "description": "Orientuje sa podľa ozveny.",
+    "weight": 1
+  },
+  {
+    "value": "Weather Sense",
+    "description": "Predvída zmeny počasia.",
+    "weight": 1
+  },
+  {
+    "value": "Magnetism",
+    "description": "Vníma magnetické pole.",
+    "weight": 1
+  },
+  {
+    "value": "Bioluminescence",
+    "description": "Vydáva vlastné svetlo.",
+    "weight": 1
+  },
+  {
+    "value": "Camouflage",
+    "description": "Splýva s prostredím.",
+    "weight": 1
+  },
+  {
+    "value": "Dimensional Sense",
+    "description": "Vníma trhliny medzi dimenziami.",
+    "weight": 1
+  },
+  {
+    "value": "Crystal Growth",
+    "description": "Vytvára kryštály.",
+    "weight": 1
+  },
+  {
+    "value": "Memory Echo",
+    "description": "Vníma ozveny minulosti.",
+    "weight": 1
+  }
+]

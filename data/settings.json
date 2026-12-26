@@ -1,0 +1,108 @@
+{
+  "rulesVersion": "1.0",
+  "secondaryNonePercent": 35,
+  "shinyPercent": 2,
+  "traitPercent": 30,
+  "spinMs": 3000,
+  "sound": true,
+  "animation": true,
+  "uniqueNames": true,
+  "reroll": false,
+  "classRarityIndependent": true,
+  "paradox": [
+    {
+      "value": "Ancient",
+      "weight": 50
+    },
+    {
+      "value": "Future",
+      "weight": 50
+    }
+  ],
+  "power": [
+    {
+      "value": "Weak",
+      "weight": 15,
+      "min": 120,
+      "max": 249
+    },
+    {
+      "value": "Average",
+      "weight": 30,
+      "min": 250,
+      "max": 349
+    },
+    {
+      "value": "Strong",
+      "weight": 30,
+      "min": 350,
+      "max": 449
+    },
+    {
+      "value": "Powerful",
+      "weight": 20,
+      "min": 450,
+      "max": 549
+    },
+    {
+      "value": "Exceptional",
+      "weight": 5,
+      "min": 550,
+      "max": 649
+    }
+  ],
+  "powerRarityMultiplier": [
+    [
+      1.5,
+      1.2,
+      1,
+      0.75,
+      0.5
+    ],
+    [
+      1.2,
+      1.1,
+      1,
+      0.9,
+      0.8
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      0.8,
+      0.9,
+      1,
+      1.2,
+      1.5
+    ],
+    [
+      0.6,
+      0.8,
+      1,
+      1.4,
+      2
+    ],
+    [
+      0.4,
+      0.6,
+      0.9,
+      1.6,
+      3
+    ]
+  ],
+  "powerWeightPolicy": "normalize base weight times rarity multiplier",
+  "statMinimum": 10,
+  "statNames": [
+    "HP",
+    "Attack",
+    "Defense",
+    "Sp. Attack",
+    "Sp. Defense",
+    "Speed"
+  ]
+}

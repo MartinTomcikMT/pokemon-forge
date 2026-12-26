@@ -1,0 +1,63 @@
+{
+  "count": [
+    {
+      "value": 0,
+      "weight": 50
+    },
+    {
+      "value": 1,
+      "weight": 35
+    },
+    {
+      "value": 2,
+      "weight": 12
+    },
+    {
+      "value": 3,
+      "weight": 3
+    }
+  ],
+  "types": [
+    {
+      "value": "Dynamax",
+      "weight": 20,
+      "bstBonus": 0
+    },
+    {
+      "value": "Gigantamax",
+      "weight": 12,
+      "bstBonus": 0
+    },
+    {
+      "value": "Mega Evolution",
+      "weight": 17,
+      "bstBonus": 100
+    },
+    {
+      "value": "Corrupted",
+      "weight": 8,
+      "bstBonus": 60
+    },
+    {
+      "value": "Additional Form",
+      "weight": 25,
+      "bstBonus": 0
+    },
+    {
+      "value": "Double Paradox",
+      "weight": 2,
+      "bstBonus": 40
+    },
+    {
+      "value": "Regional Form",
+      "weight": 16,
+      "bstBonus": 0
+    }
+  ],
+  "distinctPerFamily": true,
+  "target": "uniform-all-family-nodes",
+  "doubleParadox": [
+    "Ancient",
+    "Future"
+  ]
+}

@@ -1,0 +1,134 @@
+[
+  {
+    "value": "Normal",
+    "color": "#8a857a",
+    "custom": false,
+    "weight": 1
+  },
+  {
+    "value": "Fire",
+    "color": "#d85d32",
+    "custom": false,
+    "weight": 1
+  },
+  {
+    "value": "Water",
+    "color": "#347bd1",
+    "custom": false,
+    "weight": 1
+  },
+  {
+    "value": "Grass",
+    "color": "#429759",
+    "custom": false,
+    "weight": 1
+  },
+  {
+    "value": "Electric",
+    "color": "#c89b18",
+    "custom": false,
+    "weight": 1
+  },
+  {
+    "value": "Ice",
+    "color": "#379eb7",
+    "custom": false,
+    "weight": 1
+  },
+  {
+    "value": "Fighting",
+    "color": "#ac4146",
+    "custom": false,
+    "weight": 1
+  },
+  {
+    "value": "Poison",
+    "color": "#9643a2",
+    "custom": false,
+    "weight": 1
+  },
+  {
+    "value": "Ground",
+    "color": "#a77b45",
+    "custom": false,
+    "weight": 1
+  },
+  {
+    "value": "Flying",
+    "color": "#7989c7",
+    "custom": false,
+    "weight": 1
+  },
+  {
+    "value": "Psychic",
+    "color": "#d34a81",
+    "custom": false,
+    "weight": 1
+  },
+  {
+    "value": "Bug",
+    "color": "#82922b",
+    "custom": false,
+    "weight": 1
+  },
+  {
+    "value": "Rock",
+    "color": "#928052",
+    "custom": false,
+    "weight": 1
+  },
+  {
+    "value": "Ghost",
+    "color": "#735299",
+    "custom": false,
+    "weight": 1
+  },
+  {
+    "value": "Dragon",
+    "color": "#6944bd",
+    "custom": false,
+    "weight": 1
+  },
+  {
+    "value": "Dark",
+    "color": "#494454",
+    "custom": false,
+    "weight": 1
+  },
+  {
+    "value": "Steel",
+    "color": "#7c8b9b",
+    "custom": false,
+    "weight": 1
+  },
+  {
+    "value": "Fairy",
+    "color": "#ce71a6",
+    "custom": false,
+    "weight": 1
+  },
+  {
+    "value": "Cosmic",
+    "color": "#6551bc",
+    "custom": true,
+    "weight": 1
+  },
+  {
+    "value": "Light",
+    "color": "#c3a84f",
+    "custom": true,
+    "weight": 1
+  },
+  {
+    "value": "Time",
+    "color": "#347e99",
+    "custom": true,
+    "weight": 1
+  },
+  {
+    "value": "Plasma",
+    "color": "#c1459c",
+    "custom": true,
+    "weight": 1
+  }
+]
