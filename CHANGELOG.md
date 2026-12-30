@@ -1,5 +1,11 @@
 # Pokémon Forge – changelog
 
+## v0.5 – 30.12.2026
+- Game Rules v1.3, Evolution Lab, kompletný katalóg 1 025 predchodcov, import JSON, zvuky kategórií.
+- Starter: dve lineárne evolúcie; Fossil: automatický Rock; dedenie typov a Ability 50/50.
+- Preview 9 schválené používateľom (16/16). Finálny balík mení označenie, cache verziu a dokumentáciu; herná logika nezmenená.
+- Nasadenie a mobilná kontrola čakajú.
+
 ## v0.4.2 Alpha – 26.12.2026
 Vychádza z v0.4.1 (GitHub commit 63071626d0aa1e8c1820b36c16b03775a5526ceb), ktorej testovanie používateľ uzavrel.
 - UX-001/002: na záverečnej karte sú tri viditeľné voľby: uložiť, zmeniť meno, zahodiť a začať nového. Zahodenie vyžaduje potvrdenie, neukladá do zbierky ani nezmení predchádzajúcich Pokémonov. Zrušenie počas rozpracovanej tvorby ostáva.

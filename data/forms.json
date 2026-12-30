@@ -2,55 +2,55 @@
   "count": [
     {
       "value": 0,
-      "weight": 50
+      "weight": 30
     },
     {
       "value": 1,
-      "weight": 35
+      "weight": 42
     },
     {
       "value": 2,
-      "weight": 12
+      "weight": 20
     },
     {
       "value": 3,
-      "weight": 3
+      "weight": 8
     }
   ],
   "types": [
     {
       "value": "Dynamax",
-      "weight": 20,
+      "weight": 15,
       "bstBonus": 0
     },
     {
       "value": "Gigantamax",
-      "weight": 12,
+      "weight": 15,
       "bstBonus": 0
     },
     {
       "value": "Mega Evolution",
-      "weight": 17,
+      "weight": 20,
       "bstBonus": 100
     },
     {
       "value": "Corrupted",
-      "weight": 8,
+      "weight": 15,
       "bstBonus": 60
     },
     {
       "value": "Additional Form",
-      "weight": 25,
+      "weight": 12,
       "bstBonus": 0
     },
     {
       "value": "Double Paradox",
-      "weight": 2,
+      "weight": 8,
       "bstBonus": 40
     },
     {
       "value": "Regional Form",
-      "weight": 16,
+      "weight": 15,
       "bstBonus": 0
     }
   ],

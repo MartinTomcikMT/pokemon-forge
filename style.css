@@ -54,3 +54,5 @@ dialog h2{margin-top:0}
 #renameError{min-height:1em;font-size:13px;color:#ffb4bc}
 .dialog-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
 @media(max-width:620px){.entry-heading .entry-actions{width:100%}.entry-heading .entry-actions button{flex:1}}
+
+#legend.large-wheel{max-height:220px;justify-content:flex-start}#legend .wheel-note{width:100%;margin:4px 0;font-size:12px;color:#a8b7cc}

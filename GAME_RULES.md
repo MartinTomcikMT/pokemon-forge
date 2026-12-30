@@ -32,3 +32,11 @@ Počet evolúcií = maximálna hĺbka, 3 kroky = 4 stupne. Split dve vetvy, Mult
 - Uložené rodiny v1.0 nie sú prepočítané; pôvodný región ostáva neurčený, ak nebol vylosovaný. Rozpracované objavy v1.0 pokračujú podľa v1.0. Nové objavy používajú pravidlá v1.1.
 - Mazanie uloženého Pokémona zahŕňa celý plán rodiny a foriem, pretože zatiaľ tvoríme iba základnú formu. Reset maže iba uloženú zbierku, nie draft. Zrušenie tvorby zahodí celý draft. Všetky tri vyžadujú potvrdenie, nie je možné zopakovať jednotlivé roztočenie.
 - Read-only záloha JSON je možná ako preventívna ochrana; import/obnova cez UI bude doplnená neskôr.
+
+## Preview 6 – Starter exception (rules 1.3)
+Starter always has Basic → Stage 1 → Stage 2, with two independently selected triggers. Depth and structure wheels are skipped. Existing saved families are unchanged.
+
+### Preview 8 amendments (rules 1.3)
+- Single-outcome wheels are automatically resolved in the UI.
+- Evolution: primary type inherited; secondary inherited except at a branching edge (two or more children of the same parent), where it is rerolled.
+- Ability: 50% inherited, 50% distinct replacement, if alternatives exist.

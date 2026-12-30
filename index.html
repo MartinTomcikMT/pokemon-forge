@@ -2,7 +2,7 @@
 <html lang="sk">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Pokémon Forge</title><link rel="stylesheet" href="style.css?v=042">
+  <title>Pokémon Forge</title><link rel="stylesheet" href="style.css?v=050-final">
 </head>
 <body>
 <header>
@@ -45,7 +45,7 @@
   </section>
   <section id="dex" hidden>
     <article>
-      <div class="dex-heading"><h2>Moja zbierka</h2><div class="dex-tools"><button id="backup" class="secondary">Stiahnuť zálohu JSON</button><button id="reset" class="danger">Vymazať Pokédex</button></div></div>
+      <div class="dex-heading"><h2>Moja zbierka</h2><div class="dex-tools"><button id="backup" class="secondary">Stiahnuť zálohu JSON</button><button id="importBackup" class="secondary">Importovať zálohu JSON</button><input id="backupFile" type="file" accept=".json,application/json" hidden><button id="reset" class="danger">Vymazať Pokédex</button></div></div>
       <p class="muted" id="dexNote">Zbierka je uložená v tomto prehliadači.</p>
       <div id="entries"></div>
     </article>
@@ -63,6 +63,6 @@
     </div>
   </form>
 </dialog>
-<footer>Fanúšikovský projekt • v0.4.2 Alpha • Game Rules v1.1 • bez oficiálnej afiliácie</footer>
-<script type="module" src="app.mjs?v=042"></script>
+<footer>Fanúšikovský projekt • v0.5 • Game Rules v1.3 • bez oficiálnej afiliácie</footer>
+<script type="module" src="app.mjs?v=050-final"></script>
 </body></html>

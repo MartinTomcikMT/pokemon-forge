@@ -44,12 +44,13 @@ test('app integration: legacy preservation, rename before/after, discard, save, 
     el('dexTab').click();assert(allText(el('entries')).includes('Neurčený (pravidlá v1.0)'));
     el('createTab').click();el('name').value='Iwamax';el('begin').click();assert(allText(el('error')).includes('unikátne'));
     el('name').value='Chronox';el('begin').click();
-    assert.equal(get().draft.rulesVersion,'1.1');
+    assert.equal(get().draft.rulesVersion,'1.3');
     let spins=0;
     while(!el('game').hidden){
-      el('spin').click();assert(get().draft.answers.primaryType);assert(timers.length>0);timers.shift()();assert(++spins<30);
+      el('spin').click();assert(get().draft.answers.rarity);assert(timers.length>0);timers.shift()();assert(++spins<30);
     }
-    assert.equal(get().draft.completed.answers.rarity,'God');
+    assert.equal(get().draft.completed.answers.rarity,'Mythical');
+    assert.equal(get().draft.completed.answers.class,'God');
     assert.equal(get().draft.completed.nodes.length,7);
     assert.equal(get().draft.completed.answers.originRegion,'Hisui');
     assert(get().draft.completed.forms.filter(f=>f.type==='Regional Form').every(f=>f.region!=='Hisui'));

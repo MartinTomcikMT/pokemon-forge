@@ -1,14 +1,14 @@
 {
-  "rulesVersion": "1.1",
+  "rulesVersion": "1.3",
   "secondaryNonePercent": 15,
-  "shinyPercent": 2,
+  "shinyPercent": 7,
   "traitPercent": 30,
   "spinMs": 3000,
   "sound": true,
   "animation": true,
   "uniqueNames": true,
   "reroll": false,
-  "classRarityIndependent": true,
+  "classRarityIndependent": false,
   "paradox": [
     {
       "value": "Ancient",
@@ -22,13 +22,13 @@
   "power": [
     {
       "value": "Weak",
-      "weight": 15,
+      "weight": 5,
       "min": 120,
       "max": 249
     },
     {
       "value": "Average",
-      "weight": 30,
+      "weight": 18,
       "min": 250,
       "max": 349
     },
@@ -40,13 +40,13 @@
     },
     {
       "value": "Powerful",
-      "weight": 20,
+      "weight": 32,
       "min": 450,
       "max": 549
     },
     {
       "value": "Exceptional",
-      "weight": 5,
+      "weight": 15,
       "min": 550,
       "max": 649
     }
@@ -93,13 +93,6 @@
       0.9,
       1.6,
       3
-    ],
-    [
-      0.2,
-      0.4,
-      0.8,
-      1.8,
-      4
     ]
   ],
   "powerWeightPolicy": "normalize base weight times rarity multiplier",

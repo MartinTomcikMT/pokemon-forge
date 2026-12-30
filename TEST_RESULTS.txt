@@ -1,21 +1,202 @@
-✔ app integration: legacy preservation, rename before/after, discard, save, confirmation, reset and conflicts (56.486599ms)
-✔ approved distributions and rarity values (2.933099ms)
-✔ all 22 secondary wheels exclude primary and normalize 85%; None stays 15% (5.571424ms)
-✔ God probability and higher power bias (0.665461ms)
-✔ origin is mandatory in v1.1 and regional form excludes origin (1.059144ms)
-✔ legacy drafts keep v1.0 probabilities and no origin; data unchanged (5.270471ms)
-✔ tree depth, split and triggers (0.554845ms)
-✔ 2000 random families, including both rules versions (177.466068ms)
-✔ spin clicks slow down and fit within three seconds (1.565376ms)
-✔ distinct sound routes for special rarity and Shiny (0.319411ms)
-✔ Web Audio scheduler mock: spin and effects schedule, mute stops new audio, no game RNG (2.778205ms)
-ℹ tests 11
-ℹ suites 0
-ℹ pass 11
-ℹ fail 0
-ℹ cancelled 0
-ℹ skipped 0
-ℹ todo 0
-ℹ duration_ms 414.833142
-
-Browser E2E / actual audio: not verified. Chromium executable unavailable in this workspace; integration tests use a DOM/storage adapter and mock AudioContext. User smoke test required.
+TAP version 13
+# Subtest: app integration: legacy preservation, rename before/after, discard, save, confirmation, reset and conflicts
+ok 1 - app integration: legacy preservation, rename before/after, discard, save, confirmation, reset and conflicts
+  ---
+  duration_ms: 58.989509
+  type: 'test'
+  ...
+# Subtest: merge preserves current draft and records, skips repeated imports
+ok 2 - merge preserves current draft and records, skips repeated imports
+  ---
+  duration_ms: 1.506235
+  type: 'test'
+  ...
+# Subtest: invalid backup rejected without mutation
+ok 3 - invalid backup rejected without mutation
+  ---
+  duration_ms: 3.34293
+  type: 'test'
+  ...
+# Subtest: complete species catalog: 1025 unique names and regional counts
+ok 4 - complete species catalog: 1025 unique names and regional counts
+  ---
+  duration_ms: 2.527547
+  type: 'test'
+  ...
+# Subtest: Paradox wheel includes every regional species with equal weight
+ok 5 - Paradox wheel includes every regional species with equal weight
+  ---
+  duration_ms: 5.542763
+  type: 'test'
+  ...
+# Subtest: approved distributions and rarity values
+ok 6 - approved distributions and rarity values
+  ---
+  duration_ms: 2.811447
+  type: 'test'
+  ...
+# Subtest: all 22 secondary wheels exclude primary and normalize 85%; None stays 15%
+ok 7 - all 22 secondary wheels exclude primary and normalize 85%; None stays 15%
+  ---
+  duration_ms: 4.058471
+  type: 'test'
+  ...
+# Subtest: God probability and higher power bias
+ok 8 - God probability and higher power bias
+  ---
+  duration_ms: 1.011287
+  type: 'test'
+  ...
+# Subtest: origin is mandatory in v1.1 and regional form excludes origin
+ok 9 - origin is mandatory in v1.1 and regional form excludes origin
+  ---
+  duration_ms: 0.50344
+  type: 'test'
+  ...
+# Subtest: legacy drafts keep v1.0 probabilities and no origin; data unchanged
+ok 10 - legacy drafts keep v1.0 probabilities and no origin; data unchanged
+  ---
+  duration_ms: 1.620658
+  type: 'test'
+  ...
+# Subtest: tree depth, split and triggers
+ok 11 - tree depth, split and triggers
+  ---
+  duration_ms: 0.415928
+  type: 'test'
+  ...
+# Subtest: 2000 random families, including both rules versions
+ok 12 - 2000 random families, including both rules versions
+  ---
+  duration_ms: 516.40351
+  type: 'test'
+  ...
+# Subtest: missing or empty ancestor catalog is rejected explicitly
+ok 13 - missing or empty ancestor catalog is rejected explicitly
+  ---
+  duration_ms: 0.886439
+  type: 'test'
+  ...
+# Subtest: parent required
+ok 14 - parent required
+  ---
+  duration_ms: 1.405893
+  type: 'test'
+  ...
+# Subtest: inheritance and stats
+ok 15 - inheritance and stats
+  ---
+  duration_ms: 0.780779
+  type: 'test'
+  ...
+# Subtest: second stage and no reroll
+ok 16 - second stage and no reroll
+  ---
+  duration_ms: 0.434076
+  type: 'test'
+  ...
+# Subtest: Fossil automatically gets Rock, without mutating draft input
+ok 17 - Fossil automatically gets Rock, without mutating draft input
+  ---
+  duration_ms: 1.580127
+  type: 'test'
+  ...
+# Subtest: linear evolution inherits both types and ability at 50 percent boundary
+ok 18 - linear evolution inherits both types and ability at 50 percent boundary
+  ---
+  duration_ms: 1.537332
+  type: 'test'
+  ...
+# Subtest: split and multiple split reroll secondary only at branching edge
+ok 19 - split and multiple split reroll secondary only at branching edge
+  ---
+  duration_ms: 1.253623
+  type: 'test'
+  ...
+# Subtest: order and class gates
+ok 20 - order and class gates
+  ---
+  duration_ms: 1.330249
+  type: 'test'
+  ...
+# Subtest: starter and fossil
+ok 21 - starter and fossil
+  ---
+  duration_ms: 0.513215
+  type: 'test'
+  ...
+# Subtest: random families and legacy
+ok 22 - random families and legacy
+  ---
+  duration_ms: 539.88419
+  type: 'test'
+  ...
+# Subtest: spin clicks slow down and fit within three seconds
+ok 23 - spin clicks slow down and fit within three seconds
+  ---
+  duration_ms: 4.28329
+  type: 'test'
+  ...
+# Subtest: distinct sound routes for special rarity and Shiny
+ok 24 - distinct sound routes for special rarity and Shiny
+  ---
+  duration_ms: 0.347355
+  type: 'test'
+  ...
+# Subtest: Web Audio scheduler mock: spin and effects schedule, mute stops new audio, no game RNG
+ok 25 - Web Audio scheduler mock: spin and effects schedule, mute stops new audio, no game RNG
+  ---
+  duration_ms: 10.837551
+  type: 'test'
+  ...
+# Subtest: all nine classes have distinct save routes and unknown class falls back
+ok 26 - all nine classes have distinct save routes and unknown class falls back
+  ---
+  duration_ms: 0.293684
+  type: 'test'
+  ...
+# Subtest: regional form preserves stats and changes region
+ok 27 - regional form preserves stats and changes region
+  ---
+  duration_ms: 3.15139
+  type: 'test'
+  ...
+# Subtest: form requires generated target
+ok 28 - form requires generated target
+  ---
+  duration_ms: 1.398262
+  type: 'test'
+  ...
+# Subtest: double paradox generates both variants
+ok 29 - double paradox generates both variants
+  ---
+  duration_ms: 0.86725
+  type: 'test'
+  ...
+# Subtest: Starter always has exactly two linear evolutions, no evolution wheels
+ok 30 - Starter always has exactly two linear evolutions, no evolution wheels
+  ---
+  duration_ms: 167.325191
+  type: 'test'
+  ...
+# Subtest: Starter overrides obsolete draft branching without mutating input
+ok 31 - Starter overrides obsolete draft branching without mutating input
+  ---
+  duration_ms: 0.403239
+  type: 'test'
+  ...
+# Subtest: Regular and legacy Starter retain evolution wheels
+ok 32 - Regular and legacy Starter retain evolution wheels
+  ---
+  duration_ms: 0.57537
+  type: 'test'
+  ...
+1..32
+# tests 32
+# suites 0
+# pass 32
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1103.539468

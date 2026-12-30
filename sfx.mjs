@@ -9,6 +9,11 @@ export function spinTicks(duration){
   // Gradually increasing intervals that follow the wheel's visual deceleration.
   return Array.from({length:count},(_,i)=>.045+(limit-.045)*(.27*(i/(count-1))+.73*Math.pow(i/(count-1),2.15)));
 }
+const saveProfiles = {"regular": [0.19, 350, 770, "sine", 1800, 680], "starter": [0.3, 420, 1450, "triangle", 900, 3400], "fossil": [0.38, 190, 65, "triangle", 650, 130], "convergent": [0.34, 780, 390, "sine", 260, 3200], "paradox": [0.48, 1100, 150, "sawtooth", 4200, 350], "ultra-beast": [0.43, 90, 980, "sawtooth", 800, 5100], "legendary": [0.56, 140, 1300, "triangle", 500, 4200], "mythical": [0.65, 1800, 650, "sine", 5800, 1800], "god": [0.82, 55, 2100, "triangle", 250, 7000]};
+export function effectForSave(category){
+  const key=String(category??'').toLowerCase().replace(/ /g,'-');
+  return Object.hasOwn(saveProfiles,key)?'save-'+key:'save';
+}
 const effectLengths={ordinary:.15,rare:.29,epic:.38,legendary:.52,mythical:.62,god:.86,shiny:.55,complete:.36,save:.19,discard:.12,rename:.12};
 export function createSfx({enabled=true}={}){
   let context,master,noise,muted=!enabled;
@@ -55,11 +60,18 @@ export function createSfx({enabled=true}={}){
     }catch{}
   }
   function play(kind,delay=0){
-    const duration=effectLengths[kind]||effectLengths.ordinary;
+    const profile=kind.startsWith('save-')?saveProfiles[kind.slice(5)]:null;
+    const duration=profile?.[0]||effectLengths[kind]||effectLengths.ordinary;
     if(!ensure())return duration;
     try{
       const t=context.currentTime+.015+delay;
       // These effects intentionally use short pitched sweeps and filtered impacts, not sequences of notes.
+      if(profile){
+        const [d,hz,endHz,type,noiseHz,noiseEnd]=profile;
+        sweep(t,d*.88,hz,endHz,.055,type);
+        hiss(t,d*.72,noiseHz,noiseEnd,.075);
+        return duration;
+      }
       switch(kind){
         case 'rare': hiss(t,.23,900,4500,.09);sweep(t,.22,480,1240,.055);break;
         case 'epic': hiss(t,.32,600,5400,.11);sweep(t,.35,300,1600,.065,'triangle');break;

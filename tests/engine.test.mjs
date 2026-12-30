@@ -1,14 +1,14 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {pick,queue,nextStep,finalize,familyPlan,powerOptions,secondaryOptions,regionOptions,rulesForVersion} from '../engine.mjs';
-const d=Object.fromEntries(['types','rarities','classes','abilities','forms','evolutions','triggers','traits','regions','settings'].map(n=>[n,JSON.parse(fs.readFileSync(new URL('../data/'+n+'.json',import.meta.url)))]));
+import {pick,queue,nextStep,finalize,familyPlan,powerOptions,secondaryOptions,regionOptions,rulesForVersion,validateAncestors} from '../engine.mjs';
+const d=Object.fromEntries(['types','rarities','classes','abilities','forms','evolutions','triggers','traits','regions','settings','legacy','ancestors'].map(n=>[n,JSON.parse(fs.readFileSync(new URL('../data/'+n+'.json',import.meta.url)))]));
 const near=(a,b)=>assert(Math.abs(a-b)<1e-8);
 const total=a=>a.reduce((s,x)=>s+x.weight,0);
 function fill(rd,draft,rng=Math.random){let s;while(s=nextStep(rd,draft.answers))draft.answers[s[0]]=pick(s[2],rng);return finalize(rd,draft,rng)}
 test('approved distributions and rarity values',()=>{
   for(const a of [d.rarities,d.classes,d.evolutions.count,d.evolutions.structure,d.evolutions.multipleBranches,d.forms.count,d.forms.types,d.triggers,d.settings.power])assert.equal(total(a),100);
-  assert.deepEqual(d.rarities.map(x=>[x.value,x.weight]),[['Common',35],['Uncommon',25],['Rare',20],['Epic',12],['Legendary',5],['Mythical',2],['God',1]]);
+  assert.deepEqual(d.rarities.map(x=>[x.value,x.weight]),[['Common',25],['Uncommon',20],['Rare',25],['Epic',18],['Legendary',8],['Mythical',4]]);
   assert.equal(d.types.length,22);assert(d.types.every(t=>t.weight===1));
 });
 test('all 22 secondary wheels exclude primary and normalize 85%; None stays 15%',()=>{
@@ -26,7 +26,8 @@ test('all 22 secondary wheels exclude primary and normalize 85%; None stays 15%'
 test('God probability and higher power bias',()=>{
   const strong=r=>{const a=powerOptions(d,r);return(a[3].weight+a[4].weight)/total(a)};
   for(let i=1;i<d.rarities.length;i++)assert(strong(d.rarities[i].value)>strong(d.rarities[i-1].value));
-  assert.equal(pick(d.rarities,()=>.9999),'God');
+  assert.equal(pick(d.rarities,()=>.9999),'Mythical');
+  for(const r of d.rarities)assert.equal(nextStep(d,{rarity:r.value})[2].some(x=>x.value==='God'),r.value==='Mythical');
 });
 test('origin is mandatory in v1.1 and regional form excludes origin',()=>{
   const a={primaryType:'Fire',secondaryType:'None',rarity:'Common',class:'Regular',originRegion:'Unova',ability:'Blaze',depth:0,formCount:2,form0:'Mega Evolution',form1:'Regional Form'};
@@ -60,3 +61,5 @@ test('2000 random families, including both rules versions',()=>{
     if(i<1000){assert(d.regions.official.some(x=>x.value===p.answers.originRegion));assert(p.forms.filter(f=>f.type==='Regional Form').every(f=>f.region!==p.answers.originRegion))}
   }
 });
+
+test('missing or empty ancestor catalog is rejected explicitly',()=>{assert.throws(()=>validateAncestors({...d,ancestors:undefined}),/Chýba katalóg/);assert.throws(()=>validateAncestors({...d,ancestors:{...d.ancestors,Galar:[]}}),/Galar/);assert.doesNotThrow(()=>validateAncestors(d));});
