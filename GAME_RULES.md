@@ -40,3 +40,5 @@ Starter always has Basic → Stage 1 → Stage 2, with two independently selecte
 - Single-outcome wheels are automatically resolved in the UI.
 - Evolution: primary type inherited; secondary inherited except at a branching edge (two or more children of the same parent), where it is rerolled.
 - Ability: 50% inherited, 50% distinct replacement, if alternatives exist.
+
+- FB-006 (v1.3): Paradox Class evolution count 0/1/2/3 = 35/30/25/10 %. Other classes unchanged; Starter fixed. Existing plans and already selected depths unchanged.

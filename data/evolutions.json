@@ -57,5 +57,23 @@
   "bonusBST": [
     60,
     100
+  ],
+  "paradoxCount": [
+    {
+      "value": 0,
+      "weight": 35
+    },
+    {
+      "value": 1,
+      "weight": 30
+    },
+    {
+      "value": 2,
+      "weight": 25
+    },
+    {
+      "value": 3,
+      "weight": 10
+    }
   ]
 }

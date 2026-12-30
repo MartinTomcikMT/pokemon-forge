@@ -11,3 +11,5 @@
 | v1.0 | Finálne vydanie |
 
 Starší automatizovaný browser test čaká na aktualizáciu.
+
+FB-006 implementované; cielený používateľský retest čaká.

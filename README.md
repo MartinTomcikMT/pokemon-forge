@@ -19,3 +19,5 @@ Rozšírený Pokédex, IndexedDB, ilustrácie, Card Studio, editor pravidiel a P
 
 ## Testy
 `node --experimental-global-webcrypto --test tests/*.test.mjs`. Starší browser_test.py nie je aktualizovaný pre v0.5; akceptačný test používateľa prešiel 16/16. Produkčné nasadenie a mobilné overenie ešte čakajú.
+
+FB-006: Paradox evolution depth weights 35/30/25/10; existing plans unchanged.

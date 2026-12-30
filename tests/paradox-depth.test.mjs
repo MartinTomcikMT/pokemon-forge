@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {queue,pick,rulesForVersion,finalize,nextStep} from '../engine.mjs';
+const d=Object.fromEntries(fs.readdirSync(new URL('../data/',import.meta.url)).filter(n=>n.endsWith('.json')).map(n=>[n.slice(0,-5),JSON.parse(fs.readFileSync(new URL('../data/'+n,import.meta.url)))]));
+const a={rarity:'Common',class:'Paradox',primaryType:'Fire'};
+const wheel=(rd,c)=>queue(rd,{...a,class:c}).find(x=>x[0]==='depth')?.[2];
+test('FB-006 exact Paradox weights and boundaries',()=>{const w=wheel(d,'Paradox');assert.deepEqual(w.map(x=>x.weight),[35,30,25,10]);assert.deepEqual(Array.from({length:100},(_,i)=>pick(w,()=>(i+.5)/100)).reduce((acc,v)=>(acc[v]++,acc),[0,0,0,0]),[35,30,25,10]);});
+test('FB-006 other classes and legacy unchanged',()=>{for(const c of d.classes.map(x=>x.value).filter(x=>!['Paradox','Starter'].includes(x)))assert.deepEqual(wheel(d,c).map(x=>x.weight),[20,35,35,10]);assert.equal(wheel(d,'Starter'),undefined);for(const v of ['1.0','1.1'])assert.deepEqual(wheel(rulesForVersion(d,v),'Paradox').map(x=>x.weight),[20,35,35,10]);});
+test('FB-006 zero depth skips structure and produces only base; selected depth preserved',()=>{for(const depth of [0,2]){const answers={...a,depth};let q;while(q=nextStep(d,answers))answers[q[0]]=pick(q[2],()=>0);const p=finalize(d,{answers,name:'test'},()=>0);assert.equal(p.answers.depth,depth);assert.equal(p.nodes.length,depth+1);if(!depth)assert.equal(answers.structure,undefined);}});

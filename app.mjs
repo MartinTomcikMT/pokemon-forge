@@ -1,6 +1,6 @@
-import {mergeBackup} from './backup.mjs?v=050-final';
-import {pick,queue,nextStep,finalize,normalizeName,rulesForVersion,generateEvolution,generateSpecialForm,validateAncestors,fixedStarter,resolveFixedSteps} from './engine.mjs?v=050-final';
-import {createSfx,effectForOutcome,effectForSave} from './sfx.mjs?v=050-final';
+import {mergeBackup} from './backup.mjs?v=050-final-fb006';
+import {pick,queue,nextStep,finalize,normalizeName,rulesForVersion,generateEvolution,generateSpecialForm,validateAncestors,fixedStarter,resolveFixedSteps} from './engine.mjs?v=050-final-fb006';
+import {createSfx,effectForOutcome,effectForSave} from './sfx.mjs?v=050-final-fb006';
 const $=id=>document.getElementById(id);
 const files=['types','rarities','classes','abilities','forms','evolutions','triggers','traits','regions','settings','legacy','ancestors'];
 const key='pokemon-forge-v04'; // Compatibility with the deployed v0.4 is intentional.
@@ -297,7 +297,7 @@ function showDex(openId){
 async function boot(){
   try{
     d=Object.fromEntries(await Promise.all(files.map(async n=>{
-      const r=await fetch('data/'+n+'.json?v=050-final');if(!r.ok)throw Error(n);return [n,await r.json()];
+      const r=await fetch('data/'+n+'.json?v=050-final-fb006');if(!r.ok)throw Error(n);return [n,await r.json()];
     })));
     validateAncestors(d);
     sfx=createSfx({enabled:d.settings.sound});

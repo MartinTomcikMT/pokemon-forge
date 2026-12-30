@@ -83,7 +83,7 @@ export function queue(d,a){
   if(modern&&a.class==='Paradox'){validateAncestors(d);q.push(['ancestorRegion','Región predchodcu',d.regions.official]);if(a.ancestorRegion)q.push(['ancestorPokemon','Pokémon predchodca',d.ancestors[a.ancestorRegion].map(value=>({value,weight:1}))]);}
   if(s.originRegionEnabled)q.push(['originRegion','Pôvodný región',regionOptions(d)]);
   q.push(['ability','Schopnosť',[...d.abilities.official,...d.abilities.custom]]);
-  if(!fixedStarter(d,a))q.push(['depth','Počet evolúcií',d.evolutions.count]);
+  if(!fixedStarter(d,a))q.push(['depth','Počet evolúcií',modern&&a.class==='Paradox'?d.evolutions.paradoxCount:d.evolutions.count]);
   if(!fixedStarter(d,a)&&a.depth>0){
     q.push(['structure','Evolučná štruktúra',d.evolutions.structure]);
     if(a.structure==='Multiple Split')q.push(['branches','Počet vetiev',d.evolutions.multipleBranches]);

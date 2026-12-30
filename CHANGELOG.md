@@ -4,6 +4,7 @@
 - Game Rules v1.3, Evolution Lab, kompletný katalóg 1 025 predchodcov, import JSON, zvuky kategórií.
 - Starter: dve lineárne evolúcie; Fossil: automatický Rock; dedenie typov a Ability 50/50.
 - Preview 9 schválené používateľom (16/16). Finálny balík mení označenie, cache verziu a dokumentáciu; herná logika nezmenená.
+- FB-006: Paradox evolution count 35/30/25/10; ostatné kategórie bez zmeny. Cielený retest čaká.
 - Nasadenie a mobilná kontrola čakajú.
 
 ## v0.4.2 Alpha – 26.12.2026
